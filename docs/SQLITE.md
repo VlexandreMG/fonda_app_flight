@@ -39,7 +39,7 @@ Le reste du fichier ne change pas. Le service `Flight::db()` fonctionne de la m�
 
 ### Option A : avec un fichier `schema.sql` (recommandé)
 
-Crée un fichier `schema.sql` à la racine du projet :
+Crée un fichier `database/schema.sql` :
 
 ```sql
 CREATE TABLE IF NOT EXISTS users (
@@ -49,16 +49,19 @@ CREATE TABLE IF NOT EXISTS users (
 );
 ```
 
-Puis charge-le dans la base :
+Puis charge-le dans la base. **Lance la commande depuis la racine du projet**, car les chemins sont relatifs :
 
 ```bash
-sqlite3 app/database.sqlite < schema.sql
+cd /chemin/vers/flight
+sqlite3 app/database.sqlite < database/schema.sql
 ```
+
+Si tu obtiens `unable to open database file`, c'est que tu n'es pas à la racine : le dossier `app/` est introuvable depuis l'endroit où tu te trouves.
 
 Si l'outil `sqlite3` n'est pas installé, PHP peut le faire :
 
 ```bash
-php -r '$db = new PDO("sqlite:app/database.sqlite"); $db->exec(file_get_contents("schema.sql"));'
+php -r '$db = new PDO("sqlite:app/database.sqlite"); $db->exec(file_get_contents("database/schema.sql"));'
 ```
 
 Grâce à `IF NOT EXISTS`, tu peux relancer la commande sans risque : les tables déjà présentes ne sont pas touchées.
@@ -87,5 +90,5 @@ Lance le serveur avec `composer start`, puis ouvre `http://localhost:8000/test-d
 ## À savoir
 
 - **Droits d'écriture.** Avec Apache ou PHP-FPM, l'utilisateur du serveur web doit pouvoir écrire dans le fichier `app/database.sqlite` **et** dans le dossier `app/`, car SQLite y crée des fichiers temporaires.
-- **Git.** Le `.gitignore` exclut `*.sqlite`. Pour partager la base, on versionne `schema.sql`. Chacun recrée ensuite sa base locale avec l'étape 3.
+- **Git.** Le `.gitignore` exclut `*.sqlite`. Pour partager la base, on versionne `database/schema.sql`. Chacun recrée ensuite sa base locale avec l'étape 3.
 - **Revenir à MySQL.** Fais l'inverse de l'étape 2 et remets les clés `host`, `dbname`, `user` et `password` dans `config.php`.
