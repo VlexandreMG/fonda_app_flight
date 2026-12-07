@@ -1,0 +1,23 @@
+# Dépendances Composer (réinstallables avec `composer install`)
+/vendor/
+
+# Config locale avec les identifiants de la base (copier config_sample.php)
+/app/config/config.php
+
+# Fichiers générés à l'exécution (on garde juste les dossiers)
+/app/log/*
+!/app/log/.gitkeep
+/app/cache/*
+!/app/cache/.gitkeep
+
+# Base SQLite locale
+*.sqlite
+
+# Vagrant
+/.vagrant/
+
+# Éditeurs / OS
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
