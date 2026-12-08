@@ -7,14 +7,18 @@ use flight\Engine;
 use flight\net\Router;
 use app\controllers\PlatController;
 use app\controllers\CategoriePlatController;
+use app\controllers\TableCommandeController;
+use app\controllers\CommandeController;
 /**
  * @var Router $router
  * @var Engine $app
  */
-$categoriePlatController = new CategoriePlatController();
-$plat = new PlatController();
+
 
 $auth = new AuthController($app);
+$categoriePlatController = new CategoriePlatController();
+$plat = new PlatController();
+$tableCommandeController = new TableCommandeController();
 
 $router->group('', function (Router $router) use ($app, $auth) {
 
@@ -27,6 +31,10 @@ $router->group('', function (Router $router) use ($app, $auth) {
 		$router->get('/', function () use ($auth) {
 			$auth->render('home', 'Accueil');
 		});
+		$router->get('/commande/create', [new CommandeController(), 'viewCreateCommande']);
+		$router->post('/commande/create', [new CommandeController(), 'createCommande']);
+		$router->get('/commande/@id', [new CommandeController(), 'viewCommande']);
+		
 		$router->post('/logout', [$auth, 'logout']);
 	}, [ new AuthMiddleware($app) ]);
 
@@ -34,13 +42,18 @@ $router->group('', function (Router $router) use ($app, $auth) {
 	$router->group('', function (Router $router) use ($auth) {
 		$router->get('/register', [$auth, 'showRegister']);
 		$router->post('/register', [$auth, 'register']);
+		$router->get('/categoriePlat/create', [new CategoriePlatController(), 'ViewCreateCategoriePlat']);
+		$router->post('/categoriePlat/create', [new CategoriePlatController(), 'createCategoriePlat']);
+		$router->get('/plat/create', [new PlatController(), 'ViewCreatePlat']);
+		$router->post('/plat/create', [new PlatController(), 'createPlat']);
+		$router->get('/tableCommande', [new TableCommandeController(), 'index']);
+		$router->get('/tableCommande/create', [new TableCommandeController(), 'showCreate']);
+		$router->post('/tableCommande/create', [new TableCommandeController(), 'create']);
+		$router->get('/tableCommande/@id/edit', [new TableCommandeController(), 'showEdit']);
+		$router->post('/tableCommande/@id/edit', [new TableCommandeController(), 'update']);
+		$router->post('/tableCommande/@id/delete', [new TableCommandeController(), 'delete']);
 	}, [ new AuthMiddleware($app, 'admin') ]);
 
 }, [ SecurityHeadersMiddleware::class ]);
-// CategoriePlat routes
-Flight::route('GET /categoriePlat/create', [$categoriePlatController, 'ViewCreateCategoriePlat']);
-Flight::route('POST /categoriePlat/create', [$categoriePlatController, 'createCategoriePlat']);
 
-// Plat routes
-Flight::route('GET /plat/create', [$plat, 'ViewCreatePlat']);
-Flight::route('POST /plat/create', [$plat, 'createPlat']);
+

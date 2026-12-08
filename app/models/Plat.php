@@ -14,7 +14,7 @@ class Plat{
         
     }
     public function getPlatById($id){
-        $sql = "SELECT * FROM plat WHERE id =: id";
+        $sql = "SELECT * FROM plat WHERE id = :id";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':id'=>$id]);
         return $stmt->fetch();

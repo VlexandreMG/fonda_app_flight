@@ -8,7 +8,7 @@ class CategoriePlat{
         $this->db = $db;
     }
     public function getAllCategoriePlat(){
-        $sql= "SELECT * FROM CategoriePlat";
+        $sql= "SELECT * FROM categoriePlat";
         $stmt = $this->db->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll();
