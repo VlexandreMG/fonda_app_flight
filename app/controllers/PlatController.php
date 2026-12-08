@@ -1,0 +1,26 @@
+<?php 
+namespace app\controllers;
+use app\models\CategoriePlat;
+use app\models\Plat;
+use Flight;
+class PlatController{
+    private $platModel;
+    private $categoriePlatModel;
+    public function __construct(){
+        $this->platModel = new Plat(Flight::db());
+        $this->categoriePlatModel = new CategoriePlat(Flight::db());
+    }
+    public function ViewCreatePlat(){
+        $categories = $this->categoriePlatModel->getAllCategoriePlat();
+        Flight::render('plat/create', ['categories' => $categories]);
+    }
+    public function createPlat(){
+        $request = Flight::request();
+        $nomPlat = $request->data->nomPlat;
+        $prixPlat = $request->data->prixPlat;
+        $categorieId = $request->data->categorieId;
+        $this->platModel->createPlat($nomPlat, $prixPlat, $categorieId);
+        Flight::redirect('/plat/create');
+    }
+}
+?>
