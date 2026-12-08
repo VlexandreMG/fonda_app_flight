@@ -1,8 +1,10 @@
 <?php 
 namespace app\models;
+use PDO;
 class CategoriePlat{
     private $db;
-    public function __construct(){
+
+    public function __construct($db) {
         $this->db = $db;
     }
     public function getAllCategoriePlat(){
@@ -19,7 +21,7 @@ class CategoriePlat{
         return $stmt->fetch();
     }
     public function updateCategorie($id, $nomCategorie){
-        $sql = "UPDATE categoriePlat SET nomCategorie = :nomCategorie WHERE id = :id";
+        $sql = "UPDATE categoriePlat SET nom = :nomCategorie WHERE id = :id";
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([':id'=>$id, ':nomCategorie'=>$nomCategorie]);
     }
@@ -27,6 +29,11 @@ class CategoriePlat{
         $sql = "DELETE FROM categoriePlat WHERE id = :id";
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([':id'=>$id]);
+    }
+    public function createCategoriePlat($nomCategorie){
+        $sql = "INSERT INTO categoriePlat (nom) VALUES (:nomCategorie)";
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([':nomCategorie'=>$nomCategorie]);
     }
 
 }
