@@ -89,7 +89,27 @@ $dsn = 'sqlite:' . $config['database']['file_path'];
 // Register Flight::db() service
 // In development, use PdoQueryCapture to log queries; in production, use PdoWrapper for performance.
 $pdoClass = Debugger::$showBar === true ? PdoQueryCapture::class : PdoWrapper::class;
-$app->register('db', $pdoClass, [ $dsn, $config['database']['user'] ?? null, $config['database']['password'] ?? null ]);
+$app->register('db', $pdoClass, [ $dsn, $config['database']['user'] ?? null, $config['database']['password'] ?? null ], function ($db) use ($dsn) {
+	// SQLite n'applique les clés étrangères (REFERENCES) que si on le lui demande
+	if (strpos($dsn, 'sqlite:') === 0) {
+		$db->exec('PRAGMA foreign_keys = ON');
+	}
+});
+
+/**********************************************
+ *              Session Setup                 *
+ **********************************************/
+// L'expiration après 30 min d'inactivité est gérée dans AuthMiddleware
+if (php_sapi_name() !== 'cli') {
+	ini_set('session.use_strict_mode', '1');  // refuse les identifiants de session inventés
+	session_name('gargotte_session');
+	session_set_cookie_params([
+		'httponly' => true,   // cookie inaccessible au JavaScript (vol par XSS)
+		'samesite' => 'Lax',  // pas envoyé par les formulaires d'autres sites
+		'secure'   => ($_SERVER['HTTPS'] ?? 'off') !== 'off', // HTTPS uniquement si le site est en HTTPS
+	]);
+	session_start();
+}
 
 /**********************************************
  *         Third-Party Integrations           *
