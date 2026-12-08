@@ -40,3 +40,45 @@ CREATE INDEX IF NOT EXISTS idx_login_attempt_lookup ON login_attempt (username, 
 INSERT OR IGNORE INTO user (username, password, idrole)
 SELECT 'admin', '$2y$12$i1577pM9Zr9hO3xd5FiyYeRP8CSuEmK7X0XL3zvgT3jb47SRmwkcC', id
 FROM role WHERE nom = 'admin';
+ALTER TABLE users ADD COLUMN idRole INTEGER ;
+ALTER TABLE users ADD FOREIGN KEY idRole REFERENCES role(id);
+CREATE TABLE categoriePlat(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL
+);
+CREATE TABLE plat(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    prix DECIMAL(10,2) NOT NULL,
+    idCategorie INTEGER NOT NULL,
+    FOREIGN KEY (idCategorie) REFERENCES categoriePlat(id)
+);
+CREATE TABLE table(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    numero INTEGER NOT NULL
+);
+CREATE TABLE client(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL
+);
+CREATE TABLE commande(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date DATE NOT NULL,
+    idClient INTEGER NOT NULL,
+    prixTotal DECIMAL(10,2),
+    FOREIGN KEY (idClient) REFERENCES client(id)
+
+);
+CREATE TABLE commandeDetail(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    idCommande INTEGER NOT NULL,
+    idPlat INTEGER NOT NULL,
+    quantite INTEGER NOT NULL,
+    pu DECIMAL(10,2) NOT NULL ,   
+    FOREIGN KEY (idCommande) REFERENCES commande(id),
+    FOREIGN KEY (idPlat) REFERENCES plat(id)
+);
+CREATE TABLE role(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT 
+);
