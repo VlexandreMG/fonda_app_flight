@@ -22,9 +22,9 @@
             <tbody>
                 <?php foreach($plats as $plat): ?>
                     <tr>
-                        <td>htmlspecialchars($plat['nom'])</td>
-                        <td>htmlspecialchars($plat['categorie'])</td>
-                        <td>htmlspecialchars($plat['prix'])</td>
+                        <td><?= htmlspecialchars($plat['nom'])?></td>
+                        <td><?= htmlspecialchars($plat['categorie'])?></td>
+                        <td><?= htmlspecialchars($plat['prix'])?></td>
                     </tr>
                 <?php endforeach ?>
             </tbody>

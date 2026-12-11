@@ -20,12 +20,12 @@ class PlatController{
         $prixPlat = $request->data->prixPlat;
         $categorieId = $request->data->categorieId;
         $this->platModel->createPlat($nomPlat, $prixPlat, $categorieId);
-        Flight::redirect('/plat/create');
+        Flight::redirect('plat/create');
     }
 
     public function index() {
         $plats = $this->platModel->getAllPlatWithCategorie();
-        Flight::render('/plat/index', ['plats' => $plats]);
+        Flight::render('plat/index', ['plats' => $plats]);
     }
 }
 ?>
