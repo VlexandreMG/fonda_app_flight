@@ -34,5 +34,15 @@ class Plat{
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([':nomPlat'=>$nomPlat, ':prixPlat'=>$prixPlat, ':categorieId'=>$categorieId]);
     }
+
+    public function getAllPlatWithCategorie() {
+        $sql = "SELECT p.nom , p.prix , c.nom
+                FROM plat p
+                JOIN categoriePlat c ON c.id = p.idCategorie
+                ORDERED BY p.nom";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
 }
 ?>
