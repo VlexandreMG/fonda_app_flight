@@ -40,8 +40,8 @@ CREATE INDEX IF NOT EXISTS idx_login_attempt_lookup ON login_attempt (username, 
 INSERT OR IGNORE INTO user (username, password, idrole)
 SELECT 'admin', '$2y$12$i1577pM9Zr9hO3xd5FiyYeRP8CSuEmK7X0XL3zvgT3jb47SRmwkcC', id
 FROM role WHERE nom = 'admin';
-ALTER TABLE users ADD COLUMN idRole INTEGER ;
-ALTER TABLE users ADD FOREIGN KEY idRole REFERENCES role(id);
+
+
 CREATE TABLE categoriePlat(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nom TEXT NOT NULL
