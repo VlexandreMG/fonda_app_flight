@@ -22,5 +22,9 @@ class PlatController{
         $this->platModel->createPlat($nomPlat, $prixPlat, $categorieId);
         Flight::redirect('/plat/create');
     }
+
+    public function index() {
+        
+    }
 }
 ?>

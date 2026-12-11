@@ -36,10 +36,10 @@ class Plat{
     }
 
     public function getAllPlatWithCategorie() {
-        $sql = "SELECT p.nom , p.prix , c.nom
+        $sql = "SELECT p.nom , p.prix , c.nom AS categorie
                 FROM plat p
                 JOIN categoriePlat c ON c.id = p.idCategorie
-                ORDERED BY p.nom";
+                ORDER BY p.nom";
         $stmt = $this->db->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll();
