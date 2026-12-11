@@ -42,6 +42,16 @@ class PlatController{
         ]);
     }
 
-    public function update()
+    public function update($id) {
+        $request = Flight::request();
+
+        $nomPlat = $request->data->nomPlat;
+        $prixPlat = $request->data->prixPlat;
+        $catPlat = $request->data->catPlat;
+
+        $plat = $this->platModel->updatePlat($id, $nomPlat, $prixPlat, $catPlat);
+
+        var_dump($plat);
+    }
 }
 ?>

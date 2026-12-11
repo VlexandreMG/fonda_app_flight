@@ -17,7 +17,7 @@
         <label for="catPlat">Categorie du plat :</label>
         <select id="catPlat" name="catPlat">
             <?php foreach($categorie as $cat): ?>
-                <option value="<?= $cat['id'] == $plat['idCategorie'] ? 'selected' : '' ?>"><?=htmlspecialchars($cat['nom']) ?></option>
+                <option value="<?= $cat['id'] ?>" <?= $cat['id'] == $plat['idCategorie'] ? 'selected' : '' ?>><?=htmlspecialchars($cat['nom']) ?></option>
             <?php endforeach; ?>
         </select>
 
