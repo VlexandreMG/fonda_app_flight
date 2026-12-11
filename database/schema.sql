@@ -79,4 +79,3 @@ CREATE TABLE role(
 );
 ALTER TABLE commande ADD COLUMN idTable INTEGER 
 REFERENCES tableCommande(id);
-

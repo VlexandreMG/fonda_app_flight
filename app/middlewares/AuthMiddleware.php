@@ -21,12 +21,12 @@ class AuthMiddleware
 	private const TIMEOUT = 1800;
 
 	private Engine $app;
-	private ?string $requiredRole;
+	private array $roles;
 
-	public function __construct(Engine $app, ?string $requiredRole = null)
+	public function __construct(Engine $app, array $roles = [])
 	{
 		$this->app = $app;
-		$this->requiredRole = $requiredRole;
+		$this->roles = $roles;
 	}
 
 	public function before(array $params): void
@@ -49,7 +49,7 @@ class AuthMiddleware
 		}
 
 		// Bon rôle ? Le rôle vient de la base, jamais du navigateur.
-		if ($this->requiredRole !== null && $user['role'] !== $this->requiredRole) {
+		if ($this->roles !== [] && !in_array($user['role'], $this->roles, true)) {
 			$this->app->halt(403, 'Accès refusé : votre compte n\'a pas les droits pour cette page.');
 		}
 
