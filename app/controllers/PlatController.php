@@ -35,7 +35,7 @@ class PlatController{
             Flight ::halt(404,'Plat introuvable');
         }
 
-        var_dump($plat);
+        Flight::render('plat/edit', ['plat' => $plat]);
     }
 }
 ?>
