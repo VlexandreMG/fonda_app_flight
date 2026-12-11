@@ -51,7 +51,7 @@ class PlatController{
 
         $plat = $this->platModel->updatePlat($id, $nomPlat, $prixPlat, $catPlat);
 
-        var_dump($plat);
+        Flight::redirect('/plat');
     }
 }
 ?>
