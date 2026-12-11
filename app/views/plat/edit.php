@@ -12,7 +12,7 @@
         <input type="text" id="nomPlat" name="nomPlat" value="<?= htmlspecialchars($plat['nom']) ?>">
 
         <label for="prixPlat">Prix du plat :</label>
-        <input type="number" id="prixPlat" name="prixPlat" value="<?= htmlspecialchars($plat['prix']) ?>"
+        <input type="number" id="prixPlat" name="prixPlat" value="<?= htmlspecialchars($plat['prix']) ?>">
         <!-- À TOI : le prix -->
 
         <button type="submit">Enregistrer</button>
