@@ -55,6 +55,7 @@ $router->group('', function (Router $router) use ($app, $auth) {
 		$router->get('/plat/create', [new PlatController(), 'ViewCreatePlat']);
 		$router->post('/plat/create', [new PlatController(), 'createPlat']);
 		$router->get('/plat/@id/edit', [new PlatController(), 'edit']);
+		$router->post('/plat/@id/edit', [new PlatController(), 'update']);
 		$router->get('/tableCommande', [new TableCommandeController(), 'index']);
 		$router->get('/tableCommande/create', [new TableCommandeController(), 'showCreate']);
 		$router->post('/tableCommande/create', [new TableCommandeController(), 'create']);
