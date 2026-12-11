@@ -15,9 +15,9 @@
         <input type="number" id="prixPlat" name="prixPlat" value="<?= htmlspecialchars($plat['prix']) ?>">
         
         <label for="catPlat">Categorie du plat :</label>
-        <select id="catPlat">
+        <select name="catPlat">
             <?php foreach($categorie as $cat): ?>
-                <option value="<?= htmlspecialchars($cat['nom']) ?>"><?=htmlspecialchars($cat['nom']) ?></option>
+                <option value="<?= htmlspecialchars($cat['id'])?>" selected><?=htmlspecialchars($cat['nom']) ?></option>
             <?php endforeach; ?>
         </select>
 

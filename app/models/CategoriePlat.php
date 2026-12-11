@@ -14,6 +14,7 @@ class CategoriePlat{
         return $stmt->fetchAll();
         
     }
+
     public function getCategoriePlatById($id){
         $sql = "SELECT * FROM categoriePlat WHERE id =: id";
         $stmt = $this->db->prepare($sql);

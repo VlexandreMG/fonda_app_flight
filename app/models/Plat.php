@@ -36,7 +36,7 @@ class Plat{
     }
 
     public function getAllPlatWithCategorie() {
-        $sql = "SELECT p.id , p.nom , p.prix , c.nom AS categorie
+       $sql = "SELECT p.id , p.idCategorie AS idCategorie , p.nom , p.prix , c.nom AS categorie
                 FROM plat p
                 JOIN categoriePlat c ON c.id = p.idCategorie
                 ORDER BY p.nom";
