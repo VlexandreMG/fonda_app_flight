@@ -38,3 +38,15 @@ FROM categoriePlat WHERE nom = 'Boissons' LIMIT 1;
 
 INSERT INTO role(nom) VALUES
 ('Clients');
+WITH RECURSIVE n(i) AS (
+    SELECT 1
+    UNION ALL
+    SELECT i + 1 FROM n WHERE i < 25
+)
+INSERT INTO commande (date, idClient, idTable, prixTotal)
+SELECT
+    date('now', '-' || i || ' day'),
+    (SELECT id FROM client ORDER BY id LIMIT 1),
+    (SELECT id FROM tableCommande ORDER BY id LIMIT 1),
+    10000 + i * 500
+FROM n;

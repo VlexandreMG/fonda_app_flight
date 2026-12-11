@@ -79,4 +79,4 @@ CREATE TABLE role(
 );
 ALTER TABLE commande ADD COLUMN idTable INTEGER 
 REFERENCES tableCommande(id);
-
+SELECT co.date, cl.nom AS client, tc.numero AS tableCommande, co.prixTotal FROM commande co JOIN client cl ON cl.id =co.idClient JOIN tableCommande tc ON tc.id = co.idTable;

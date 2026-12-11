@@ -33,7 +33,10 @@ $router->group('', function (Router $router) use ($app, $auth) {
 		});
 		$router->get('/commande/create', [new CommandeController(), 'viewCreateCommande']);
 		$router->post('/commande/create', [new CommandeController(), 'createCommande']);
+		$router->get('/commande/filter', [new CommandeController(), 'filterCommande']);
 		$router->get('/commande/@id', [new CommandeController(), 'viewCommande']);
+		$router->get('/commande', [new CommandeController(), 'viewListCommande']);
+		
 		
 		$router->post('/logout', [$auth, 'logout']);
 	}, [ new AuthMiddleware($app) ]);
