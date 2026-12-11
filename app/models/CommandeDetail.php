@@ -20,10 +20,16 @@ class CommandeDetail{
         $stmt->execute([':id'=>$id]);
         return $stmt->fetch();
     }
-    public function updateCommandeDetail($id, $quantite, $idPlat, $idCommande){
-        $sql = "UPDATE commandeDetail SET quantite= :quantite, idPlat= :idPlat, idCommande= :idCommande WHERE id=:id";
+    public function updateCommandeDetail($id, $quantite, $idPlat, $idCommande, $pu){
+        $sql = "UPDATE commandeDetail SET quantite = :quantite, idPlat = :idPlat, pu = :pu WHERE id = :id AND idCommande = :idCommande";
         $stmt = $this->db->prepare($sql);
-        return $stmt->execute([':id'=>$id, ':quantite'=>$quantite, ':idPlat'=>$idPlat, ':idCommande'=>$idCommande]);
+        return $stmt->execute([
+            ':id' => $id,
+            ':quantite' => $quantite,
+            ':idPlat' => $idPlat,
+            ':pu' => $pu,
+            ':idCommande' => $idCommande,
+        ]);
 
     }
     public function deleteCommandeDetail($id){

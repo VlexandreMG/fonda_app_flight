@@ -60,6 +60,9 @@ $router->group('', function (Router $router) use ($app, $auth) {
 		$router->get('/tableCommande/@id/edit', [new TableCommandeController(), 'showEdit']);
 		$router->post('/tableCommande/@id/edit', [new TableCommandeController(), 'update']);
 		$router->post('/tableCommande/@id/delete', [new TableCommandeController(), 'delete']);
+		$router->get('/commande/update/@id', [new CommandeController(), 'viewUpdateCommande']);
+		$router->post('/commande/update/@id', [new CommandeController(), 'updateCommande']);
+		$router->post('/commande/@id/delete', [new CommandeController(), 'deleteCommande']);
 	}, [ new AuthMiddleware($app, ['admin']) ]);
 
 }, [ SecurityHeadersMiddleware::class ]);

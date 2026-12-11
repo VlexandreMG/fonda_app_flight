@@ -32,7 +32,8 @@ class CommandeController{
             'commandes' => $this->commandeModel->getAllByPage($parPage, $page, null, null, null),
             'page' => $page,
             'totalPages' => $totalPages,
-            'clients'=>$client
+            'clients' => $client,
+            'user' => Flight::get('user'),
         ]);
     }
     public function filterCommande(){
@@ -54,7 +55,8 @@ class CommandeController{
             'dateMin' => $dateMin,
             'dateMax' => $dateMax,
             'idClient' => $idClient,
-            'clients'=>$this->clientModel->getAllClients()
+            'clients' => $this->clientModel->getAllClients(),
+            'user' => Flight::get('user'),
         ]);
     }
     public function viewCreateCommande(){
@@ -100,6 +102,187 @@ class CommandeController{
 
         $idCommande = $this->commandeModel->createCommandeWithDetails($idClient, $idTable, $lignes);
         Flight::redirect('/commande/' . $idCommande);
+    }
+
+    public function viewUpdateCommande($id){
+        $idValide = filter_var($id, FILTER_VALIDATE_INT);
+        if ($idValide === false || $idValide < 1) {
+            Flight::halt(404, 'Commande introuvable.');
+        }
+
+        $commande = $this->commandeModel->getCommandeById($idValide);
+        if (!$commande) {
+            Flight::halt(404, 'Commande introuvable.');
+        }
+
+        Flight::render('commande/update', [
+            'commande' => $commande,
+            'commandeDetails' => $this->commandeDetailModel->getCommandeDetailsByCommandeId($idValide),
+            'clients' => $this->clientModel->getAllClients(),
+            'tables' => $this->tableCommandeModel->getAllTableCommandes(),
+            'plats' => $this->platModel->getAllPlats(),
+        ]);
+    }
+
+    public function updateCommande($id){
+        $idValide = filter_var($id, FILTER_VALIDATE_INT);
+        if ($idValide === false || $idValide < 1) {
+            Flight::halt(404, 'Commande introuvable.');
+        }
+
+        if (!$this->commandeModel->getCommandeById($idValide)) {
+            Flight::halt(404, 'Commande introuvable.');
+        }
+
+        $data = Flight::request()->data->getData();
+        $date = $data['date'] ?? '';
+        $dateValue = is_string($date) ? \DateTimeImmutable::createFromFormat('!Y-m-d', $date) : false;
+        $rawIdClient = $data['idClient'] ?? null;
+        $rawIdTable = $data['idTable'] ?? null;
+        $idClient = is_scalar($rawIdClient) ? filter_var($rawIdClient, FILTER_VALIDATE_INT) : false;
+        $idTable = is_scalar($rawIdTable) ? filter_var($rawIdTable, FILTER_VALIDATE_INT) : false;
+
+        if (
+            !$dateValue
+            || $dateValue->format('Y-m-d') !== $date
+            || $idClient === false
+            || $idClient < 1
+            || $idTable === false
+            || $idTable < 1
+            || !$this->clientModel->getClientById($idClient)
+            || !$this->tableCommandeModel->getTableCommandeById($idTable)
+        ) {
+            Flight::halt(400, 'Données invalides pour la mise à jour de la commande.');
+        }
+
+        $detailIds = $data['idDetail'] ?? [];
+        $platIds = $data['idPlat'] ?? [];
+        $quantities = $data['quantite'] ?? [];
+        if (!is_array($detailIds) || !is_array($platIds) || !is_array($quantities)) {
+            Flight::halt(400, 'Les lignes de commande sont invalides.');
+        }
+
+        $detailIds = array_values($detailIds);
+        $platIds = array_values($platIds);
+        $quantities = array_values($quantities);
+        $existingDetails = $this->commandeDetailModel->getCommandeDetailsByCommandeId($idValide);
+        if (
+            count($detailIds) === 0
+            || count($detailIds) !== count($platIds)
+            || count($detailIds) !== count($quantities)
+            || count($detailIds) !== count($existingDetails)
+        ) {
+            Flight::halt(400, 'Les lignes de commande sont invalides.');
+        }
+
+        $existingDetailIds = [];
+        foreach ($existingDetails as $detail) {
+            $existingDetailIds[(int) $detail['id']] = true;
+        }
+
+        $lignes = [];
+        $submittedDetailIds = [];
+        $prixTotal = 0;
+        foreach ($detailIds as $index => $rawDetailId) {
+            $detailId = is_scalar($rawDetailId) ? filter_var($rawDetailId, FILTER_VALIDATE_INT) : false;
+            $platId = is_scalar($platIds[$index]) ? filter_var($platIds[$index], FILTER_VALIDATE_INT) : false;
+            $quantity = is_scalar($quantities[$index]) ? filter_var($quantities[$index], FILTER_VALIDATE_INT) : false;
+
+            if (
+                $detailId === false
+                || !isset($existingDetailIds[$detailId])
+                || isset($submittedDetailIds[$detailId])
+                || $platId === false
+                || $platId < 1
+                || $quantity === false
+                || $quantity < 1
+            ) {
+                Flight::halt(400, 'Les lignes de commande sont invalides.');
+            }
+
+            $plat = $this->platModel->getPlatById($platId);
+            if (!$plat) {
+                Flight::halt(400, 'Le plat sélectionné est introuvable.');
+            }
+
+            $submittedDetailIds[$detailId] = true;
+            $prixUnitaire = (float) $plat['prix'];
+            $lignes[] = [
+                'id' => $detailId,
+                'idPlat' => $platId,
+                'quantite' => $quantity,
+                'prixUnitaire' => $prixUnitaire,
+            ];
+            $prixTotal += $prixUnitaire * $quantity;
+        }
+
+        $db = Flight::db();
+        $db->beginTransaction();
+        try {
+            if (!$this->commandeModel->updateCommande($idValide, $date, $idClient, $idTable)) {
+                throw new \RuntimeException('Impossible de modifier la commande.');
+            }
+
+            foreach ($lignes as $ligne) {
+                if (!$this->commandeDetailModel->updateCommandeDetail(
+                    $ligne['id'],
+                    $ligne['quantite'],
+                    $ligne['idPlat'],
+                    $idValide,
+                    $ligne['prixUnitaire']
+                )) {
+                    throw new \RuntimeException('Impossible de modifier les détails de la commande.');
+                }
+            }
+
+            if (!$this->commandeModel->updatePrixTotal($idValide, $prixTotal)) {
+                throw new \RuntimeException('Impossible de recalculer le total de la commande.');
+            }
+
+            $db->commit();
+        } catch (\Throwable $e) {
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
+            throw $e;
+        }
+
+        Flight::redirect('/commande/' . $idValide);
+    }
+
+    public function deleteCommande($id){
+        $idValide = filter_var($id, FILTER_VALIDATE_INT);
+        if ($idValide === false || $idValide < 1) {
+            Flight::halt(404, 'Commande introuvable.');
+        }
+
+        if (!$this->commandeModel->getCommandeById($idValide)) {
+            Flight::halt(404, 'Commande introuvable.');
+        }
+
+        $details = $this->commandeDetailModel->getCommandeDetailsByCommandeId($idValide);
+        $db = Flight::db();
+        $db->beginTransaction();
+        try {
+            foreach ($details as $detail) {
+                if (!$this->commandeDetailModel->deleteCommandeDetail((int) $detail['id'])) {
+                    throw new \RuntimeException('Impossible de supprimer un détail de la commande.');
+                }
+            }
+
+            if (!$this->commandeModel->deleteCommande($idValide)) {
+                throw new \RuntimeException('Impossible de supprimer la commande.');
+            }
+
+            $db->commit();
+        } catch (\Throwable $e) {
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
+            throw $e;
+        }
+
+        Flight::redirect('/commande');
     }
 
     public function viewCommande($id){

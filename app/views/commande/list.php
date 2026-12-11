@@ -1,3 +1,7 @@
+<?php
+$nonce = Flight::get('csp_nonce');
+$e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,6 +45,12 @@
                 <td><?php echo $commande['prixTotal']; ?></td>
                 <td>
                     <a href="/commande/<?= $commande['id'] ?>">Détail</a>
+                    <?php if (($user['role'] ?? null) === 'admin'): ?>
+                        <a href="/commande/update/<?= (int) $commande['id'] ?>">Modifier</a>
+                        <form class="delete-commande-form" action="/commande/<?= (int) $commande['id'] ?>/delete" method="post" style="display:inline">
+                            <button type="submit">Supprimer</button>
+                        </form>
+                    <?php endif; ?>
                 </td>
             </tr>
         <?php endforeach; ?>
@@ -66,5 +76,14 @@
             <?php endif; ?>
         </nav>
     <?php endif; ?>
+    <script nonce="<?= $e($nonce) ?>">
+        document.querySelectorAll('.delete-commande-form').forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!window.confirm('Êtes-vous sûr de vouloir supprimer cette commande ?')) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
 </body>
 </html>
