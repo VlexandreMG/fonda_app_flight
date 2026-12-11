@@ -11,7 +11,7 @@
     <?php if (empty($plats)): ?>
         <p>Aucun plat dans la liste.</p>
     <?php else: ?>
-        <table>
+        <table border=2px>
             <thead>
                 <tr>
                     <th>Plat</th>
