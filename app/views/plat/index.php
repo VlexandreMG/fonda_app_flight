@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des plats</title>
+</head>
+<body>
+    <h3>Liste des plats</h3>
+
+    <?php if (empty($plats)): ?>
+        <p>Aucun plat dans la liste.</p>
+    <?php else: ?>
+        <table>
+            <thead>
+                
+            </thead>
+            <tbody>
+                
+            </tbody>
+        </table>
+    <?php endif; ?>
+</body>
+</html>
