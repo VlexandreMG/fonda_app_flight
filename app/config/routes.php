@@ -38,6 +38,11 @@ $router->group('', function (Router $router) use ($app, $auth) {
 		$router->post('/logout', [$auth, 'logout']);
 	}, [ new AuthMiddleware($app) ]);
 
+	// Admin et client 
+	$router->group('', function (Router $router) {
+		$router->get('/plat', [new PlatController(), 'index']);
+	}, [ new AuthMiddleware($app, ['admin', 'client']) ]);
+
 	// --- Admin uniquement ----------------------------------------
 	$router->group('', function (Router $router) use ($auth) {
 		$router->get('/register', [$auth, 'showRegister']);
