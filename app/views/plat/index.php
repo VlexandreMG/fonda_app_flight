@@ -25,6 +25,7 @@
                         <td><?= htmlspecialchars($plat['nom'])?></td>
                         <td><?= htmlspecialchars($plat['categorie'])?></td>
                         <td><?= htmlspecialchars($plat['prix'])?></td>
+                        <td><a href="/plat/<?= $plat['id'] ?>/edit">Modifier</a></td>
                     </tr>
                 <?php endforeach ?>
             </tbody>

@@ -27,5 +27,31 @@ class PlatController{
         $plats = $this->platModel->getAllPlatWithCategorie();
         Flight::render('plat/index', ['plats' => $plats]);
     }
+
+    public function edit($id) {
+        $plat = $this->platModel->getPlatById($id);
+        $categorie = $this->categoriePlatModel->getAllCategoriePlat();
+        
+        if (!$plat) {
+            Flight ::halt(404,'Plat introuvable');
+        }
+
+        Flight::render('plat/edit', [
+            'plat' => $plat,
+            'categorie' => $categorie,
+        ]);
+    }
+
+    public function update($id) {
+        $request = Flight::request();
+
+        $nomPlat = $request->data->nomPlat;
+        $prixPlat = $request->data->prixPlat;
+        $catPlat = $request->data->catPlat;
+
+        $plat = $this->platModel->updatePlat($id, $nomPlat, $prixPlat, $catPlat);
+
+        Flight::redirect('/plat');
+    }
 }
 ?>
