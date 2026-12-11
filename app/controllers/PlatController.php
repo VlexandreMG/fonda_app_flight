@@ -27,5 +27,15 @@ class PlatController{
         $plats = $this->platModel->getAllPlatWithCategorie();
         Flight::render('plat/index', ['plats' => $plats]);
     }
+
+    public function edit($id) {
+        $plat = $this->platModel->getPlatById($id);
+        
+        if (!$plat) {
+            Flight ::halt(404,'Plat introuvable');
+        }
+
+        var_dump($plat);
+    }
 }
 ?>
