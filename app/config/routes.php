@@ -44,6 +44,7 @@ $router->group('', function (Router $router) use ($app, $auth) {
 	// Admin et client 
 	$router->group('', function (Router $router) {
 		$router->get('/plat', [new PlatController(), 'index']);
+		$router->get('/plat/@id', [new PlatController(), 'viewPlat']);
 	}, [ new AuthMiddleware($app, ['admin', 'client']) ]);
 
 	// --- Admin uniquement ----------------------------------------

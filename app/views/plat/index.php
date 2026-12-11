@@ -6,6 +6,7 @@
     <title>Liste des plats</title>
 </head>
 <body>
+    
     <h3>Liste des plats</h3>
 
     <?php if (empty($plats)): ?>
@@ -17,6 +18,7 @@
                     <th>Plat</th>
                     <th>Categorie</th>
                     <th>Prix</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -25,6 +27,8 @@
                         <td><?= htmlspecialchars($plat['nom'])?></td>
                         <td><?= htmlspecialchars($plat['categorie'])?></td>
                         <td><?= htmlspecialchars($plat['prix'])?></td>
+                        <td><a href="/plat/<?= (int) $plat['id'] ?>">Detail</a></td>
+                        
                     </tr>
                 <?php endforeach ?>
             </tbody>

@@ -14,7 +14,10 @@ class Plat{
         
     }
     public function getPlatById($id){
-        $sql = "SELECT * FROM plat WHERE id = :id";
+        $sql = "SELECT p.id, p.nom AS nomPlat, p.prix AS prixPlat, c.nom AS nomCategorie
+                FROM plat p
+                JOIN categoriePlat c ON c.id = p.idCategorie
+                WHERE p.id = :id";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':id'=>$id]);
         return $stmt->fetch();
@@ -36,7 +39,7 @@ class Plat{
     }
 
     public function getAllPlatWithCategorie() {
-        $sql = "SELECT p.nom , p.prix , c.nom AS categorie
+        $sql = "SELECT p.id, p.nom , p.prix , c.nom AS categorie
                 FROM plat p
                 JOIN categoriePlat c ON c.id = p.idCategorie
                 ORDER BY p.nom";
