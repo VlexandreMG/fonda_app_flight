@@ -19,6 +19,10 @@ class CommandeController{
         $this->tableCommandeModel = new TableCommande(Flight::db());
         $this->clientModel = new Client(Flight::db());
     }
+    public function viewListCommande(){
+        $commandes = $this->commandeModel->getAllCommandes();
+        Flight::render('commande/list', ['commandes' => $commandes]);
+    }
     public function viewCreateCommande(){
         $tables = $this->tableCommandeModel->getAllTableCommandes();
         $plats = $this->platModel->getAllPlats();
