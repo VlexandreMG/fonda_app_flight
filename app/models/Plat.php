@@ -19,10 +19,10 @@ class Plat{
         $stmt->execute([':id'=>$id]);
         return $stmt->fetch();
     }
-    public function updatePlat($id, $nomPlat, $prixPlat){
-        $sql = "UPDATE plat SET nom = :nomPlat, prix = :prixPlat WHERE id = :id";
+    public function updatePlat($id, $nomPlat, $prixPlat, $catPlat){
+        $sql = "UPDATE plat SET nom = :nomPlat, prix = :prixPlat , idCategorie = :catPlat WHERE id = :id";
         $stmt = $this->db->prepare($sql);
-        return $stmt->execute([':id'=>$id, ':nomPlat'=>$nomPlat, ':prixPlat'=>$prixPlat]);
+        return $stmt->execute([':id'=>$id, ':nomPlat'=>$nomPlat, ':prixPlat'=>$prixPlat, ':catPlat'=>$catPlat]);
     }
     public function deletePlat($id){
         $sql = "DELETE FROM plat WHERE id = :id";

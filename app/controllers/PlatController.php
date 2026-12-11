@@ -41,5 +41,7 @@ class PlatController{
             'categorie' => $categorie,
         ]);
     }
+
+    public function update()
 }
 ?>
