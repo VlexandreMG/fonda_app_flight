@@ -24,7 +24,8 @@ class PlatController{
     }
 
     public function index() {
-        
+        $plats = $this->platModel->getAllPlatWithCategorie();
+        Flight::render('/plat', ['plats' => $plats]);
     }
 }
 ?>
