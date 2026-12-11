@@ -25,7 +25,7 @@ $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     <?php if (empty($details)): ?>
         <p>Aucun plat pour cette commande.</p>
     <?php else: ?>
-        <table>
+        <table border="1">
             <thead>
                 <tr>
                     <th>Plat</th>

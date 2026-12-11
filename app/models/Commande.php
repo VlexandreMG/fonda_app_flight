@@ -7,8 +7,50 @@ class Commande{
         $this->db = $db;
     }
     public function getAllCommandes(){
-        $sql = "SELECT * FROM commande";
+        $sql = "SELECT co.id ,co.date, cl.nom AS client, tc.numero AS tableCommande, co.prixTotal FROM commande co JOIN client cl ON cl.id =co.idClient JOIN tableCommande tc ON tc.id = co.idTable";
         $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+    public function countAllCommandes(){
+        $sql = "SELECT COUNT(*) FROM commande co JOIN client cl ON cl.id = co.idClient JOIN tableCommande tc ON tc.id = co.idTable";
+        $stmt = $this->db->query($sql);
+        return (int) $stmt->fetchColumn();
+    }
+    public function getAllByPage($parPage, $page, $dateMin , $dateMax , $idClient){
+        $offset = ($page - 1) * $parPage;
+        $sql = "SELECT co.id, co.date, cl.nom AS client, tc.numero AS tableCommande, co.prixTotal FROM commande co JOIN client cl ON cl.id = co.idClient JOIN tableCommande tc ON tc.id = co.idTable WHERE 1=1 ";
+
+        $hasDateMin = $dateMin !== null && $dateMin !== '';
+        $hasDateMax = $dateMax !== null && $dateMax !== '';
+        $hasIdClient = $idClient !== null && $idClient !== false && $idClient !== '';
+
+        if ($hasDateMin) {
+            $sql .= " AND co.date >= :dateMin";
+        }
+        if ($hasDateMax) {
+            $sql .= " AND co.date <= :dateMax";
+        }
+        if ($hasIdClient) {
+            $sql .= " AND co.idClient = :idClient";
+        }
+        if ($parPage > 0) {
+            $sql .= " LIMIT :parPage OFFSET :offset";
+        }
+        $stmt = $this->db->prepare($sql);
+        if ($hasDateMin) {
+            $stmt->bindValue(':dateMin', $dateMin, PDO::PARAM_STR);
+        }
+        if ($hasDateMax) {
+            $stmt->bindValue(':dateMax', $dateMax, PDO::PARAM_STR);
+        }
+        if ($hasIdClient) {
+            $stmt->bindValue(':idClient', $idClient, PDO::PARAM_INT);
+        }
+        if ($parPage > 0) {
+            $stmt->bindValue(':parPage', $parPage, PDO::PARAM_INT);
+            $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        }
         $stmt->execute();
         return $stmt->fetchAll();
     }

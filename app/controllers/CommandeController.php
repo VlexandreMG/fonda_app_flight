@@ -20,8 +20,42 @@ class CommandeController{
         $this->clientModel = new Client(Flight::db());
     }
     public function viewListCommande(){
-        $commandes = $this->commandeModel->getAllCommandes();
-        Flight::render('commande/list', ['commandes' => $commandes]);
+        $parPage = 10;
+        $page = filter_var(Flight::request()->query->page ?? 1, FILTER_VALIDATE_INT);
+        $page = $page === false || $page < 1 ? 1 : $page;
+
+        $totalCommandes = $this->commandeModel->countAllCommandes();
+        $totalPages = max(1, (int) ceil($totalCommandes / $parPage));
+        $page = min($page, $totalPages);
+        $client = $this->clientModel->getAllClients();
+        Flight::render('commande/list', [
+            'commandes' => $this->commandeModel->getAllByPage($parPage, $page, null, null, null),
+            'page' => $page,
+            'totalPages' => $totalPages,
+            'clients'=>$client
+        ]);
+    }
+    public function filterCommande(){
+        $parPage = 10;
+        $page = filter_var(Flight::request()->query->page ?? 1, FILTER_VALIDATE_INT);
+        $page = $page === false || $page < 1 ? 1 : $page;
+
+        $dateMin = Flight::request()->query->dateMin ?? null;
+        $dateMax = Flight::request()->query->dateMax ?? null;
+        $idClient = filter_var(Flight::request()->query->idClient ?? null, FILTER_VALIDATE_INT);
+
+        $totalCommandes = count($this->commandeModel->getAllByPage($parPage, 1, $dateMin, $dateMax, $idClient));
+        $totalPages = max(1, (int) ceil($totalCommandes / $parPage));
+        $page = min($page, $totalPages);
+        Flight::render('commande/list', [
+            'commandes' => $this->commandeModel->getAllByPage($parPage, $page, $dateMin, $dateMax, $idClient),
+            'page' => $page,
+            'totalPages' => $totalPages,
+            'dateMin' => $dateMin,
+            'dateMax' => $dateMax,
+            'idClient' => $idClient,
+            'clients'=>$this->clientModel->getAllClients()
+        ]);
     }
     public function viewCreateCommande(){
         $tables = $this->tableCommandeModel->getAllTableCommandes();
