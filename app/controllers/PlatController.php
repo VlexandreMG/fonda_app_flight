@@ -30,7 +30,7 @@ class PlatController{
 
     public function edit($id) {
         $plat = $this->platModel->getPlatById($id);
-        $categorie = $this->categorieModel->getAllCategoriePlat();
+        $categorie = $this->categoriePlatModel->getAllCategoriePlat();
         
         if (!$plat) {
             Flight ::halt(404,'Plat introuvable');

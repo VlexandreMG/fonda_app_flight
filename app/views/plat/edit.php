@@ -13,7 +13,13 @@
 
         <label for="prixPlat">Prix du plat :</label>
         <input type="number" id="prixPlat" name="prixPlat" value="<?= htmlspecialchars($plat['prix']) ?>">
-        <!-- À TOI : le prix -->
+        
+        <label for="catPlat">Categorie du plat :</label>
+        <select id="catPlat">
+            <?php foreach($categorie as $cat): ?>
+                <option value="<?= htmlspecialchars($cat['nom']) ?>"><?=htmlspecialchars($cat['nom']) ?></option>
+            <?php endforeach; ?>
+        </select>
 
         <button type="submit">Enregistrer</button>
         <a href="/plat">Annuler</a>
