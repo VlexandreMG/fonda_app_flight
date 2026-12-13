@@ -6,6 +6,7 @@
     <title>Creation de plat</title>
 </head>
 <body>
+    <a href="/commande">Retour aux commandes</a>
     <h1>Creation d'un plat</h1>
     <form action="/plat/create" method="post">
         <label for="categorieId">Categorie du plat:</label>

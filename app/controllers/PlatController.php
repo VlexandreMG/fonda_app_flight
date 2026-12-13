@@ -27,7 +27,6 @@ class PlatController{
         $plats = $this->platModel->getAllPlatWithCategorie();
         Flight::render('plat/index', ['plats' => $plats]);
     }
-
     public function edit($id) {
         $plat = $this->platModel->getPlatById($id);
         $categorie = $this->categoriePlatModel->getAllCategoriePlat();
@@ -52,6 +51,14 @@ class PlatController{
         $plat = $this->platModel->updatePlat($id, $nomPlat, $prixPlat, $catPlat);
 
         Flight::redirect('/plat');
+    }
+    public function viewPlat($id) {
+        $plat = $this->platModel->getPlatById($id);
+        if (!$plat) {
+            Flight::halt(404, 'Plat not found');
+        }
+        Flight::render('plat/view', ['plat' => $plat]);
+
     }
 }
 ?>
