@@ -2,13 +2,19 @@
 namespace app\controllers;
 use app\models\CategoriePlat;
 use app\models\Plat;
+use app\models\Commande;
+use app\models\CommandeDetail;
 use Flight;
 class PlatController{
     private $platModel;
     private $categoriePlatModel;
+    private $commandeModel;
+    private $commandeDetailModel;
     public function __construct(){
         $this->platModel = new Plat(Flight::db());
         $this->categoriePlatModel = new CategoriePlat(Flight::db());
+        $this->commandeDetailModel = new CommandeDetail(Flight::db());
+        $this->commandeModel = new Commande(Flight::db());
     }
     public function ViewCreatePlat(){
         $categories = $this->categoriePlatModel->getAllCategoriePlat();
@@ -59,6 +65,20 @@ class PlatController{
         }
         Flight::render('plat/view', ['plat' => $plat]);
 
+    }
+    public function delete($id) {
+        
+        $commandes = $this->commandeModel->getCommandeByPlat($id);
+        foreach($commandes as $commande) {
+            $commandeDetails = $this->commandeDetailModel->getCommandeDetailsByCommandeId($commande['id']);
+            foreach($commandeDetails as $commandeDetail) {
+                $this->commandeDetailModel->deleteCommandeDetail($commandeDetail['id']);    
+            }
+            $this->commandeModel->deleteCommande($commande['id']);
+        }
+        $this->platModel->deletePlat($id);
+
+        Flight::redirect('/plat');
     }
 }
 ?>

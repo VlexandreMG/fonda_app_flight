@@ -9,10 +9,10 @@
 
     <form action="/plat/<?= $plat['id'] ?>/edit" method="post">
         <label for="nomPlat">Nom du plat :</label>
-        <input type="text" id="nomPlat" name="nomPlat" value="<?= htmlspecialchars($plat['nom']) ?>">
+        <input type="text" id="nomPlat" name="nomPlat" value="<?= htmlspecialchars($plat['nomPlat']) ?>">
 
         <label for="prixPlat">Prix du plat :</label>
-        <input type="number" id="prixPlat" name="prixPlat" value="<?= htmlspecialchars($plat['prix']) ?>">
+        <input type="number" id="prixPlat" name="prixPlat" value="<?= htmlspecialchars($plat['prixPlat']) ?>">
         
         <label for="catPlat">Categorie du plat :</label>
         <select id="catPlat" name="catPlat">

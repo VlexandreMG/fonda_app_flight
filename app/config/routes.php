@@ -66,6 +66,7 @@ $router->group('', function (Router $router) use ($app, $auth) {
 		$router->get('/commande/update/@id', [new CommandeController(), 'viewUpdateCommande']);
 		$router->post('/commande/update/@id', [new CommandeController(), 'updateCommande']);
 		$router->post('/commande/@id/delete', [new CommandeController(), 'deleteCommande']);
+		$router->post('/plat/@id/delete', [new PlatController(), 'delete']);
 	}, [ new AuthMiddleware($app, ['admin']) ]);
 
 }, [ SecurityHeadersMiddleware::class ]);

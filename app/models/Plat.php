@@ -14,7 +14,7 @@ class Plat{
         
     }
     public function getPlatById($id){
-        $sql = "SELECT p.id, p.nom AS nomPlat, p.prix AS prixPlat, c.nom AS nomCategorie
+        $sql = "SELECT p.id, p.nom AS nomPlat, p.prix AS prixPlat, c.nom AS nomCategorie, p.idCategorie
                 FROM plat p
                 JOIN categoriePlat c ON c.id = p.idCategorie
                 WHERE p.id = :id";
@@ -40,7 +40,7 @@ class Plat{
 
     public function getAllPlatWithCategorie() {
 
-        $sql = "SELECT p.id, p.nom , p.prix ,p.idCategorie, c.nom AS categorie
+        $sql = "SELECT p.id, p.nom nomPlat , p.prix ,p.idCategorie, c.nom AS categorie
                 FROM plat p
                 JOIN categoriePlat c ON c.id = p.idCategorie
                 ORDER BY p.nom";

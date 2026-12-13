@@ -111,6 +111,17 @@ class Commande{
             throw $e;
         }
     }
+    public function getCommandeByPlat($idPlat){
+        $sql = "SELECT co.id, co.date, cl.nom AS client, tc.numero AS tableCommande, co.prixTotal
+                FROM commande co
+                JOIN client cl ON cl.id = co.idClient
+                JOIN tableCommande tc ON tc.id = co.idTable
+                JOIN commandeDetail cd ON cd.idCommande = co.id
+                WHERE cd.idPlat = :idPlat";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':idPlat'=>$idPlat]);
+        return $stmt->fetchAll();
+    }
 
 }   
 ?>

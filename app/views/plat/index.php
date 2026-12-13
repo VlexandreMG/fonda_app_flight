@@ -12,7 +12,7 @@
     <?php if (empty($plats)): ?>
         <p>Aucun plat dans la liste.</p>
     <?php else: ?>
-        <table border=2px>
+        <table border=1>
             <thead>
                 <tr>
                     <th>Plat</th>
@@ -24,13 +24,17 @@
             <tbody>
                 <?php foreach($plats as $plat): ?>
                     <tr>
-                        <td><?= htmlspecialchars($plat['nom'])?></td>
+                        <td><?= htmlspecialchars($plat['nomPlat'])?></td>
                         <td><?= htmlspecialchars($plat['categorie'])?></td>
                         <td><?= htmlspecialchars($plat['prix'])?></td>
 
-                        <td><a href="/plat/<?= $plat['id'] ?>/edit">Modifier</a></td>
+                        <td><a href="/plat/<?= $plat['id'] ?>/edit">Modifier</a>
 
-                        <td><a href="/plat/<?= (int) $plat['id'] ?>">Detail</a></td>
+                        <a href="/plat/<?= (int) $plat['id'] ?>">Detail</a>
+                        <form action="/plat/<?= (int) $plat['id'] ?>/delete/" method="post">
+                            <button type="submit">Supprimer</button>
+                        </form>
+                        </td>
                         
 
                     </tr>
