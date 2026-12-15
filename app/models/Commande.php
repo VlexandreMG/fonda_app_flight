@@ -101,7 +101,7 @@ class Commande{
                     continue;
                 }
                 $commandeDetailModel->createCommandeDetail($quantite, $idPlat, $idCommande);
-                $prixTotal += (float) $plat['prix'] * $quantite;
+                $prixTotal += (float) $plat['prixPlat'] * $quantite;
             }
             $this->updatePrixTotal($idCommande, $prixTotal);
             $this->db->commit();
@@ -122,6 +122,11 @@ class Commande{
         $stmt->execute([':idPlat'=>$idPlat]);
         return $stmt->fetchAll();
     }
-
+    public function getViewCommande(){
+        $sql = "SELECT * FROM PLAT_PLUS_VENDU";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
 }   
 ?>

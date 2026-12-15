@@ -19,6 +19,12 @@ class CommandeController{
         $this->tableCommandeModel = new TableCommande(Flight::db());
         $this->clientModel = new Client(Flight::db());
     }
+    public function viewDashboard(){
+        $commandes = $this->commandeModel->getViewCommande();
+        Flight::render('commande/Dashboard', [
+            'commandes' => $commandes
+        ]);
+    }
     public function viewListCommande(){
         $parPage = 10;
         $page = filter_var(Flight::request()->query->page ?? 1, FILTER_VALIDATE_INT);

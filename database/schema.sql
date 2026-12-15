@@ -79,3 +79,21 @@ CREATE TABLE role(
 );
 ALTER TABLE commande ADD COLUMN idTable INTEGER 
 REFERENCES tableCommande(id);
+
+CREATE VIEW IF NOT EXISTS ca_mois AS
+    SELECT SUM(prixTotal) AS total , strftime('%Y-%m', date) AS month 
+    FROM commande 
+    GROUP BY strftime('%Y-%m', date) 
+    ORDER BY strftime('%Y-%m', date) ASC
+;
+SELECT * FROM ca_mois;
+CREATE VIEW IF NOT EXISTS PLAT_PLUS_VENDU AS
+SELECT p.nom AS nomPlat, SUM(cd.quantite) AS quantiteTotale
+FROM commande co 
+JOIN "commandeDetail" cd ON cd.idCommande = co.id
+JOIN plat p ON p.id = cd.idPlat GROUP BY p.nom ;
+SELECT * FROM PLAT_PLUS_VENDU;
+
+DELETE FROM "commandeDetail";
+DELETE FROM "commande";
+ 

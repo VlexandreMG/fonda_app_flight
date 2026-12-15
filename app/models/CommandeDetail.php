@@ -41,7 +41,7 @@ class CommandeDetail{
         $sql = "INSERT INTO commandeDetail(quantite, idPlat, idCommande, pu) VALUES (:quantite, :idPlat, :idCommande, :pu)";
         $plat = new Plat($this->db);
         $platInfo = $plat->getPlatById($idPlat);
-        $pu = $platInfo['prix'];
+        $pu = $platInfo['prixPlat'];
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([':quantite'=>$quantite, ':idPlat'=>$idPlat, ':idCommande'=>$idCommande, ':pu'=>$pu]);
     }
