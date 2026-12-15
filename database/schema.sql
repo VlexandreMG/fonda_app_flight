@@ -96,4 +96,13 @@ SELECT * FROM PLAT_PLUS_VENDU;
 
 DELETE FROM "commandeDetail";
 DELETE FROM "commande";
- 
+
+DROP TABLE commande;
+CREATE TABLE commandes(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    client TEXT NOT NULL,
+    montant INTEGER NOT NULL,
+    statut TEXT NOT NULL DEFAULT 'en_attent',
+    date_cmd TEXT NOT NULL
+
+);
